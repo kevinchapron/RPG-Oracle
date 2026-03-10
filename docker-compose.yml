@@ -1,0 +1,81 @@
+
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: pgvector-container
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "6024:5432"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-container
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./ollama-entrypoint.sh:/entrypoint.sh:ro
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "show", "llama3:8b"]
+      interval: 15s
+      timeout: 10s
+      retries: 60
+      start_period: 900s
+    # Uncomment the lines below to enable NVIDIA GPU passthrough:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rpg-backend
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_CONNECTION_STRING: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@pgvector:5432/${POSTGRES_DB}
+      OLLAMA_BASE_URL: http://ollama:11434
+      PDF_PATH: /app/pdfs/Masks of Nyarlathotep - Volume 1.pdf
+      CORS_ORIGINS: http://localhost:5173,http://localhost:80,http://frontend:80
+    volumes:
+      - ${PDF_HOST_PATH}:/app/pdfs:ro
+      - ./pdf_cache:/app/pdf_cache
+    depends_on:
+      pgvector:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rpg-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  pgvector_data:
+  ollama_data:

@@ -1,0 +1,118 @@
+/* ─────────────────────────────────────────────
+   Lovecraftian dark theme – CSS custom properties
+   ───────────────────────────────────────────── */
+:root {
+  --bg-deep:       #0a0a0c;
+  --bg-surface:    #111116;
+  --bg-card:       #16161e;
+  --bg-input:      #1c1c26;
+  --bg-hover:      #1f1f2e;
+
+  --border:        #2a2a3a;
+  --border-accent: #3d3050;
+
+  --text-primary:  #c9b99a;
+  --text-muted:    #7a6e60;
+  --text-faint:    #3e3830;
+
+  --accent:        #7c5cbf;
+  --accent-dim:    #4a3870;
+  --accent-glow:   rgba(124, 92, 191, 0.18);
+
+  --green:         #4a7c59;
+  --green-dim:     #2d4f38;
+
+  --red:           #8c3a3a;
+  --red-dim:       #5a2424;
+
+  --gold:          #b8972a;
+  --gold-dim:      #7a6218;
+
+  --font-display:  'Cinzel', serif;
+  --font-body:     'Crimson Text', Georgia, serif;
+  --font-mono:     'Courier New', monospace;
+
+  --radius-sm:     4px;
+  --radius-md:     8px;
+  --radius-lg:     14px;
+
+  --shadow-card:   0 4px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glow:   0 0 20px var(--accent-glow);
+
+  --transition:    150ms ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #app {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* ── Typography helpers ── */
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.04em; }
+strong { color: var(--text-primary); font-weight: 600; }
+code, pre { font-family: var(--font-mono); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Markdown render area ── */
+.md-content h1, .md-content h2, .md-content h3 {
+  font-family: var(--font-display);
+  color: var(--gold);
+  margin: 1.1em 0 0.4em;
+  letter-spacing: 0.05em;
+}
+.md-content h1 { font-size: 1.3em; }
+.md-content h2 { font-size: 1.15em; }
+.md-content h3 { font-size: 1.05em; }
+.md-content p  { margin: 0.5em 0; }
+.md-content ul, .md-content ol {
+  padding-left: 1.5em;
+  margin: 0.4em 0;
+}
+.md-content li { margin: 0.2em 0; }
+.md-content strong { color: var(--gold); }
+.md-content em { color: var(--text-primary); font-style: italic; }
+.md-content code {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+  color: var(--green);
+}
+.md-content pre {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  margin: 0.6em 0;
+}
+.md-content pre code { background: none; border: none; padding: 0; }
+.md-content blockquote {
+  border-left: 3px solid var(--accent-dim);
+  padding-left: 1em;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0.6em 0;
+}
+.md-content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1em 0;
+}
+

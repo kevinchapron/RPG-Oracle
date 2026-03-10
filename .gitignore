@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Build output
+dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# Environment variables — never commit secrets
+.env
+.env.*
+
+# PDF source files — copyrighted, do NOT commit
+*.pdf
+pdfs/
+
+# Cached PDF extracts — can be regenerated
+pdf_cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
